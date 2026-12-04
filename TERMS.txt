@@ -1,0 +1,29 @@
+Wardrobe terms of use
+=====================
+
+Copyright (c) 2026 vividflash. All rights reserved.
+
+Wardrobe is free to download and use, also while streaming or recording.
+
+Not allowed without written permission from vividflash:
+- re-uploading or sharing the Wardrobe files anywhere else (share the link to
+  the official download page instead),
+- modifying, decompiling or reverse engineering Wardrobe,
+- selling Wardrobe or including it in something you sell.
+
+Beta
+----
+This is a beta. Features can change, break or be removed in any build, and a
+beta build may stop working at any time.
+
+No warranty
+-----------
+Wardrobe is provided "as is", without warranty of any kind. Wardrobe changes
+files in your VTube Studio folder. Keep your own backups of your models. You
+use Wardrobe at your own risk, and vividflash is not liable for any damage or
+data loss caused by using it, as far as the law allows.
+
+Third-party components
+----------------------
+Wardrobe includes open-source components that keep their own licenses. See
+THIRD-PARTY-NOTICES.txt.
