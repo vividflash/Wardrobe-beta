@@ -6,7 +6,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 ## What it does
 
-- **Fast swaps:** an outfit item is swapped in about 1.5 seconds, instead of the roughly 7 seconds other outfit switchers take. Pinned items get loaded already locked in place, in one step.
+- **Fast swaps:** other outfit switchers take 6 to 10 seconds per swap. Wardrobe needs about half that on the first start, and about a quarter or less once VTube Studio has been restarted (pinned items then load already locked in place).
 - **Outfit tabs** for Body, Accessories, Tails, Wings and your other assets: click a card to put it on, with filters, favorites, sorting and Recently Used.
 - **Presets:** save the current outfit and apply it with one click, from the tray menu, or with Ctrl+1 to Ctrl+9. Undo steps back through earlier outfits, and Random Outfit picks one for you.
 - **Remembers your outfit:** the last outfit goes back on when the head loads again, and VTube Studio can start with it already on.
