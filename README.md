@@ -6,7 +6,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 ## What it does
 
-- **Fast swaps:** other outfit switchers take 6 to 10 seconds per swap. Wardrobe needs about half that on the first start, and about a quarter or less once VTube Studio has been restarted (pinned items then load already locked in place).
+- **Fast swaps:** other outfit switchers take 6 to 10 seconds per swap. Wardrobe needs about half that, and about a quarter or less when VTube Studio is started from Wardrobe (pinned items then load already locked in place).
 - **Outfit tabs** for Body, Accessories, Tails, Wings and your other assets: click a card to put it on, with filters, favorites, sorting and Recently Used.
 - **Presets:** save the current outfit and apply it with one click, from the tray menu, or with Ctrl+1 to Ctrl+9. Undo steps back through earlier outfits, and Random Outfit picks one for you.
 - **Remembers your outfit:** the last outfit goes back on when the head loads again, and VTube Studio can start with it already on.
@@ -27,8 +27,8 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 1. Unzip the folder anywhere (for example your Desktop) and run `Wardrobe.exe`. Keep all files of the zip together in one folder.
 2. Windows may show a blue "Windows protected your PC" box because the exe is not signed. Click "More info", then "Run anyway".
-3. Wardrobe finds VTube Studio through Steam by itself.
-4. In VTube Studio, turn on the plugin API (Settings, "Start API"; the default port is 8001).
+3. Close VTube Studio if it is open, then click **Connect VTube Studio** in Wardrobe. Wardrobe finds VTube Studio through Steam by itself, adds its swap hotkeys to your models and then starts it. Start VTube Studio this way from now on: if VTube Studio was already open when Wardrobe added the hotkeys, the fast swaps only work after VTube Studio has been restarted once.
+4. In VTube Studio, make sure the plugin API is on (Settings, "Start API"; the default port is 8001). If you had to turn it on, click Connect VTube Studio again.
 5. The first time Wardrobe connects, VTube Studio asks whether to allow the plugin. Click Allow.
 
 ## Your data
