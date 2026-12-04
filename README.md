@@ -4,6 +4,20 @@ Outfit switching for PRISM models in VTube Studio (Steam version).
 
 This repository only hosts the beta downloads. **Download the newest build from [Releases](https://github.com/vividflash/Wardrobe-beta/releases).**
 
+## What it does
+
+- **Fast swaps:** an outfit item is swapped in about 1.5 seconds, instead of the roughly 7 seconds other outfit switchers take. Pinned items get loaded already locked in place, in one step.
+- **Outfit tabs** for Body, Accessories, Tails, Wings and your other assets: click a card to put it on, with filters, favorites, sorting and Recently Used.
+- **Presets:** save the current outfit and apply it with one click, from the tray menu, or with Ctrl+1 to Ctrl+9. Undo steps back through earlier outfits, and Random Outfit picks one for you.
+- **Remembers your outfit:** the last outfit goes back on when the head loads again, and VTube Studio can start with it already on.
+- **Head switching** that keeps your outfit and, if you want, the model's position.
+- **Expressions:** toggle and favorite head expressions, and add missing expression hotkeys.
+- **Customization Editor** with a live preview: set the colours and parameters an item or a whole category starts with, and create or edit expressions.
+- **Preview** of the head with the whole outfit, also while VTube Studio is closed.
+- **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit rules, defaults and expressions.
+- **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
+- Four themes, tray mode and keyboard shortcuts.
+
 ## Which download?
 
 - **`Wardrobe-beta-...-standalone.zip`**: runs as it is, nothing else to install. Pick this one if you are unsure.
