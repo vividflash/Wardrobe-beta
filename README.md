@@ -39,7 +39,7 @@ To remove Wardrobe, delete its folder and `%APPDATA%\Wardrobe`.
 
 ## Reporting problems
 
-Please open an issue here with what you did, what you expected, and what happened instead. Screenshots help. If you can, attach the newest file from `%APPDATA%\Wardrobe\logs`.
+Please open an issue here or tell me on Discord, with what you did, what you expected, and what happened instead. Screenshots help. If you can, attach the newest file from `%APPDATA%\Wardrobe\logs`.
 
 ## Terms
 
