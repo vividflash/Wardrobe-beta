@@ -13,6 +13,8 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Head switching** that keeps your outfit and, if you want, the model's position.
 - **Expressions:** toggle and favorite head expressions, and add missing expression hotkeys.
 - **Customization Editor** with a live preview: set the colours and parameters an item or a whole category starts with, and create or edit expressions.
+- **Adjust Position:** place items on the head by hand with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
+- **Rename and Copy Name** for items: Rename changes the item's file and every place that uses it, with a backup.
 - **Preview** of the head with the whole outfit, also while VTube Studio is closed.
 - **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit rules, defaults and expressions.
 - **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
