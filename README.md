@@ -16,14 +16,14 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and add missing expression hotkeys.
 - **Customization Editor** with a live preview: create new expressions, edit existing ones, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
 - **Card icons:** Render All Icons draws a picture for every card that has none; run it once after setup.
-- **Control API** (optional, Settings, Advanced): lets button decks such as a LoupixDeck or Stream Deck swap items, apply presets, undo, lock and unlock, and show what is worn.
+- **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
 - **Edit Placement:** place any item (Live2D, picture, GIF or animation) on the head by hand with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
 - **Lock In Place and Unlock Items:** lock items where they are, or make them movable again, also with VTube Studio closed.
 - **Rename File, Copy File Name and Show File in Explorer** for items: Rename changes the item's file and every place that uses it, with a backup.
 - **Preview** of the head with the whole outfit, also while VTube Studio is closed.
 - **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit rules, defaults and expressions.
 - **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
-- Four themes, tray mode and keyboard shortcuts.
+- Five themes (Dark Rose, Light Rose, Midnight, Arctic Fox, Gothic), tray mode and keyboard shortcuts.
 
 ## Which download?
 
