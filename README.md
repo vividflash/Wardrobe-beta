@@ -32,7 +32,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 ## Updates
 
-Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away or skip the check for the next 14 launches.
+Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
 
 ## Setup
 
