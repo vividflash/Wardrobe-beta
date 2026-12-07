@@ -23,21 +23,22 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Preview** of the head with the whole outfit, also while VTube Studio is closed.
 - **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit rules, defaults and expressions.
 - **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
+- **Updates itself:** tells you when a new beta is out and installs it with one click.
 - Five themes (Dark Rose, Light Rose, Midnight, Arctic Fox, Gothic), tray mode and keyboard shortcuts.
 
-## Which download?
+## Updates
 
-- **`Wardrobe-beta-...-standalone.zip`**: runs as it is, nothing else to install. Pick this one if you are unsure.
-- **`Wardrobe-beta-...-needs-dotnet10.zip`**: smaller download, but you must first install the ".NET Desktop Runtime 10" (x64) from Microsoft: https://dotnet.microsoft.com/download/dotnet/10.0
+Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away or skip the check for the next 14 launches.
 
 ## Setup
 
-1. Unzip the folder anywhere (for example your Desktop) and run `Wardrobe.exe`. Keep all files of the zip together in one folder.
-2. Windows may show a blue "Windows protected your PC" box because the exe is not signed. Click "More info", then "Run anyway".
-3. Close VTube Studio if it is open, then click **Connect VTube Studio** in Wardrobe. Wardrobe finds VTube Studio through Steam by itself, adds its swap hotkeys to your models and then starts it. **Start VTube Studio this way from now on**: if VTube Studio was already open when Wardrobe added the hotkeys, the fast swaps only work after VTube Studio has been restarted once.
-4. In VTube Studio, make sure the plugin API is on (Settings, "Start API"; the default port is 8001). If you had to turn it on, click Connect VTube Studio again.
-5. The first time Wardrobe connects, VTube Studio asks whether to allow the plugin. Click Allow.
-6. Click **Render All Icons** once (in the outfit tab toolbar) so every card gets a picture.
+1. Download `Wardrobe-<version>.zip` from [Releases](https://github.com/vividflash/Wardrobe-beta/releases). It runs as it is, nothing else to install.
+2. Unzip the folder anywhere (for example your Desktop) and run `Wardrobe.exe`. Keep all files of the zip together in one folder.
+3. Windows may show a blue "Windows protected your PC" box because the exe is not signed. Click "More info", then "Run anyway".
+4. Close VTube Studio if it is open, then click **Connect VTube Studio** in Wardrobe. Wardrobe finds VTube Studio through Steam by itself, adds its swap hotkeys to your models and then starts it. **Start VTube Studio this way from now on**: if VTube Studio was already open when Wardrobe added the hotkeys, the fast swaps only work after VTube Studio has been restarted once.
+5. In VTube Studio, make sure the plugin API is on (Settings, "Start API"; the default port is 8001). If you had to turn it on, click Connect VTube Studio again.
+6. The first time Wardrobe connects, VTube Studio asks whether to allow the plugin. Click Allow.
+7. Click **Render All Icons** once (in the outfit tab toolbar) so every card gets a picture.
 
 ## Your data
 
