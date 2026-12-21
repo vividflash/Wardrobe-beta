@@ -12,16 +12,17 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Outfit tabs** for Body, Accessories, Tails, Wings and your other assets: click a card to put it on, with filters, favorites, sorting and Recently Used.
 - **Presets:** save the current outfit and apply it with one click, from the tray menu, or with Ctrl+1 to Ctrl+9. Undo steps back through earlier outfits, and Random Outfit picks one for you.
 - **Remembers your outfit:** the last outfit goes back on when the head loads again, and VTube Studio can start with it already on.
-- **Models page:** mark each model as Head, Full Model or Part Model (tails, wings) so Wardrobe knows what can wear outfits.
+- **Models page:** mark each model as Head, Custom Model (for example head and outfit in one), Part Model (tails, wings) or Static Model (nothing to customize), so Wardrobe knows what can wear outfits and what you can customize.
 - **Loading Settings** per item: tab, pin, layer order, Allow Multiple, Behind Body and more, plus extra copies of the same item.
 - **GIFs and frame animations** animate in VTube Studio instead of showing as a still picture, and common items come with preset positions and layers.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
 - **Head switching** that keeps your outfit and, if you want, the model's position.
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and add missing expression hotkeys.
 - **Customization Editor** with a live preview: create new expressions, edit existing ones, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
+- **Hide Creator Marks:** hides the logo and credit text on items that have them. Wardrobe asks once before it changes anything.
 - **Card icons:** Render All Icons draws a picture for every card that has none; run it once after setup.
 - **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, switch heads and expressions, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
-- **Edit Placement:** place any item (Live2D, picture, GIF or animation) on the head by hand with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
+- **Edit Placement:** place any item (Live2D, picture, GIF or animation) anywhere on the canvas, relative to the head, with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
 - **Lock In Place and Unlock Items:** lock items where they are, or make them movable again. Unlock Items also works with VTube Studio closed.
 - **Rename File, Copy File Name and Show File in Explorer** for items: Rename changes the item's file and every place that uses it, with a backup.
 - **Preview** of the head with the whole outfit, also while VTube Studio is closed.
@@ -32,7 +33,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 ## Updates
 
-Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
+Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
 
 ## Setup
 

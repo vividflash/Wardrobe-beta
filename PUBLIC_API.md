@@ -166,7 +166,7 @@ An error has an HTTP status and this body:
 | `unauthorized` | 401 | Key missing or wrong |
 | `forbidden` | 403 | Wrong host name, or the request has an `Origin` header |
 | `not_found` | 404 | Unknown endpoint, item, category, preset, model, expression or setting |
-| `not_allowed` | 409 | Wardrobe would refuse it now, for example: the action needs VTS, a Full or Part model is loaded, no Working Head with VTS closed, nothing to undo, unsaved edits before **Connect VTube Studio**, or an item without Loading Settings. `message` is Wardrobe's own refusal text. |
+| `not_allowed` | 409 | Wardrobe would refuse it now, for example: the action needs VTS, the loaded model is not a head, no Main Model with VTS closed, nothing to undo, unsaved edits before **Connect VTube Studio**, or an item without Loading Settings. `message` is Wardrobe's own refusal text. |
 | `vts_refused` | 409 | VTS refused Wardrobe. Use **Allow Again** (`/v1/vts/allow-again`). |
 | `failed` | 500 | The action ran and failed (swap, lock or write failed). `message` is Wardrobe's failure text. |
 
@@ -204,7 +204,7 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 | `GET /v1/items/{file}/icon?size=144` | The item's card icon as a square PNG. |
 | `GET /v1/categories` | The outfit tabs in the order the left column shows them. |
 | `GET /v1/presets` | Your presets in the order of the preset chips. |
-| `GET /v1/models` | Your models (heads, Full and Part models). |
+| `GET /v1/models` | Your models, all types. |
 | `GET /v1/models/{id}/icon?size=144` | The model's icon as a square PNG. |
 | `GET /v1/expressions` | The head's expressions and those of the worn items. |
 | `GET /v1/settings` | The settings you can switch through the API. |
@@ -231,7 +231,7 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 | `connection.pill` | The text of the status pill at the top of the window. |
 | `connection.vtsVersion` | VTS's version. |
 | `head` | The head loaded in VTS. `null` with VTS closed or when no model is loaded. |
-| `workingHead` | The **Working Head**. `null` when none is set. |
+| `workingHead` | The **Main Model**. `null` when none is set. |
 | `outfit.items` | What the **Wearing Now** strip shows: the loaded items with VTS running, the outfit planned for the next start with VTS closed. Same order as the strip (body first). `count` is how many of that item are on. |
 | `queue.running` | The outfit change running now, or `null`. `queue.queued`: how many wait behind it. |
 | `undo.available` | Whether **Undo** can do something now. `undo.label` names the change it would undo. |
@@ -266,8 +266,8 @@ Items hidden by **Item Resolution** (2K Only, 4K Only) are left out, like on the
 
 - **Category**: `{ "id": "body", "label": "Body", "itemCount": 12, "wornCount": 1 }`.
 - **Preset**: `{ "id": "1a2b3c4d", "name": "Stream Outfit", "items": ["Maid_Dress"], "missing": [], "worn": "all" }`. `items` lists the item files. `missing` lists those no longer in VTS's Items folder. `worn` compares the preset with what you wear now: `all`, `some` or `none`, so a button can light up while its preset is on.
-- **Model**: `{ "id": "...", "name": "...", "kind": "head", "loaded": true, "workingHead": true }`. `kind` is `head`, `full` or `part`. `loaded` is true for the model loaded in VTS.
-- **Expression**: `{ "owner": "head", "file": "Smile.exp3.json", "name": "Smile", "active": true, "hotkey": true, "favorite": false }`. `owner` is `head` or the item's file name. `active`: with VTS running, whether VTS has it on; with VTS closed, whether it is on when the head loads. `hotkey`: the expression has a VTS hotkey. With VTS closed the list shows the Working Head and the items planned for the next start.
+- **Model**: `{ "id": "...", "name": "...", "kind": "head", "loaded": true, "workingHead": true }`. `kind` is `head`, `full` (shown as Custom Model), `part` or `static`. `loaded` is true for the model loaded in VTS.
+- **Expression**: `{ "owner": "head", "file": "Smile.exp3.json", "name": "Smile", "active": true, "hotkey": true, "favorite": false }`. `owner` is `head` or the item's file name. `active`: with VTS running, whether VTS has it on; with VTS closed, whether it is on when the head loads. `hotkey`: the expression has a VTS hotkey. With VTS closed the list shows the Main Model and the items planned for the next start.
 - **Settings**: `{ "lockItemsAfterSwap": true, "fastLockedSwaps": true, "restoreModelPositionAfterSwap": false, "reapplyLastLoadoutOnModelLoad": true, "preloadOnVtsExit": true }`.
 
 #### Icons
@@ -298,14 +298,14 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 |---|---|
 | `/v1/outfit/undo` | **Undo** (Ctrl+Z). |
 | `/v1/outfit/random` | **Random Outfit** (the dice). |
-| `/v1/outfit/remove-all` | **Remove All Outfit Items...** on the **Head** tab, without the question. |
+| `/v1/outfit/remove-all` | **Remove All Outfit Items...** on the **Model (Head)** tab, without the question. |
 | `/v1/categories/{id}/remove-all` | A tab's **Remove All...**, without the question. `{id}` is the category id. |
 
 ### Lock
 
 | Request | Same as |
 |---|---|
-| `/v1/lock` | **Lock Items** on the **Head** tab: locks the worn items without reloading the head. Needs VTS. |
+| `/v1/lock` | **Lock Items** on the **Model (Head)** tab: locks the worn items without reloading the head. Needs VTS. |
 | `/v1/lock-in` | **Lock In Place** on **New Assets** or **Extra Assets**. Reloads the head, so it disappears for a few seconds. Needs VTS. |
 | `/v1/unlock` | **Unlock Items** (in the **...** menu under **Lock In Place**). With VTS closed, the items start unlocked at the next VTS start. |
 
@@ -325,7 +325,7 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 
 | Request | Same as |
 |---|---|
-| `/v1/models/{id}/load` | Clicking a model on the **Models** page or under **Switch Head**. With VTS closed it picks the **Working Head**. |
+| `/v1/models/{id}/load` | Clicking a model on the **Models** page or under **Switch Model**. With VTS closed it picks the **Main Model**. |
 | `/v1/vts/connect` | **Connect VTube Studio**: connects, and starts VTS through Steam only if it is closed. If Wardrobe has unsaved edits, it answers `not_allowed` (the API never answers the Save or Discard question). Already connected: success with "Wardrobe is connected to VTube Studio." |
 | `/v1/vts/allow-again` | **Allow Again**, after VTS refused Wardrobe. If VTS has not refused Wardrobe, it answers `not_allowed`. |
 
@@ -335,9 +335,9 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 
 | Request | Same as |
 |---|---|
-| `/v1/expressions/head/{file}/toggle` (also `/on`, `/off`) | The head's expression chip on the **Head** tab, or its tile on the **Hotkeys** page. With VTS closed it changes which expressions are on when the head loads (after a backup), and needs a **Working Head**. |
+| `/v1/expressions/head/{file}/toggle` (also `/on`, `/off`) | The head's expression chip on the **Model (Head)** tab, or its tile on the **Hotkeys** page. With VTS closed it changes which expressions are on when the head loads (after a backup), and needs a **Main Model**. |
 | `/v1/expressions/items/{item}/{file}/toggle` | The tile of a loaded item's expression on the **Hotkeys** page. Needs VTS, the item must be loaded, and the expression needs a VTS hotkey. With VTS closed it answers `not_allowed`, like the disabled tile. |
-| `/v1/expressions/head/deactivate-all` | **Deactivate All** on the **Head** tab. |
+| `/v1/expressions/head/deactivate-all` | **Deactivate All** on the **Model (Head)** tab. |
 | `/v1/expressions/head/{file}/favorite?value=toggle` | The star of a head expression. |
 | `/v1/expressions/{item}/{file}/favorite?value=toggle` (also `/v1/expressions/items/{item}/{file}/favorite`) | The star of an item expression. |
 
@@ -387,7 +387,7 @@ Each message is one JSON text frame: `{ "type": "...", "data": { ... } }`. On co
 | `state` | The full state | On connect, and after Wardrobe reconnects to VTS |
 | `outfit` | `state.outfit` | Worn or planned items changed (from the API, the window, VTS, or the outfit being put back on) |
 | `connection` | `state.connection` | The status pill changed |
-| `head` | `{ head, workingHead }` | A head was loaded or the Working Head changed |
+| `head` | `{ head, workingHead }` | A head was loaded or the Main Model changed |
 | `queue` | `state.queue` | An outfit change started, finished or was queued |
 | `undo` | `state.undo` | The **Undo** history changed |
 | `settings` | `state.settings` | One of the API's settings changed |
