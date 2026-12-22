@@ -16,6 +16,8 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Loading Settings** per item: tab, pin, layer order, Allow Multiple, Behind Body and more, plus extra copies of the same item.
 - **GIFs and frame animations** animate in VTube Studio instead of showing as a still picture, and common items come with preset positions and layers.
 - **Retextures on one card:** items and whole models that differ only in their textures share one card. Pick the texture with a small button; all of them use the same saved placement and Loading Settings.
+- **Mix and Match:** make a copy of an outfit with only the parts you pick, for example a skirt or a second hair style, and wear it next to another outfit.
+- **Slim Copy:** makes a lighter copy of a head or outfit without the parts you never see. The original stays as it is.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
 - **Head switching** that keeps your outfit and, if you want, the model's position.
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and add missing expression hotkeys.
