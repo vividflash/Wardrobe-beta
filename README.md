@@ -17,12 +17,12 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **GIFs and frame animations** animate in VTube Studio instead of showing as a still picture, and common items come with preset positions and layers.
 - **Retextures on one card:** items and whole models that differ only in their textures share one card. Pick the texture with a small button; all of them use the same saved placement and Loading Settings.
 - **Mix and Match:** make a copy of an outfit with only the parts you pick, for example a skirt or a second hair style, and wear it next to another outfit.
-- **VTuber Builder:** put clothes from the PRISM outfits Original and Xmas together and make one complete model with your PRISM head. It opens with a code for now, which goes to testers who send logs and feedback.
+- **VTuber Builder:** put clothes from the PRISM outfits Original, Xmas, Miko, Sports, Techwear and Valentine together and make one complete model with your PRISM head. It opens with a code for now, which goes to testers who send logs and feedback.
 - **Slim Copy:** makes a lighter copy of a head or outfit without the parts you never see. The original stays as it is.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
-- **Head switching** that keeps your outfit and, if you want, the model's position.
+- **Head switching** that, if you want, keeps the model's position. A preset puts your outfit back on with one click.
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and add missing expression hotkeys.
-- **Customization Editor** with a live preview: create new expressions, edit existing ones, find any slider with the filter, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
+- **Customize** with a live preview: create new expressions, edit existing ones, find any slider with the filter, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
 - **Hide Creator Marks:** hides the logo and credit text on items that have them. Wardrobe asks once before it changes anything.
 - **Card icons:** Make All Icons draws a picture for every card that has none; run it once after setup.
 - **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, switch heads and expressions, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
@@ -33,7 +33,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit Loading Settings, defaults and expressions.
 - **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
 - **Updates itself:** tells you when a new beta is out and installs it with one click.
-- Five themes (Dark Rose, Light Rose, Midnight, Arctic Fox, Gothic), tray mode and keyboard shortcuts.
+- Six themes (Dark Rose, Light Rose, Midnight, Arctic Fox, Gothic, Christmas), tray mode and keyboard shortcuts.
 
 ## Updates
 
