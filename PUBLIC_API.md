@@ -257,7 +257,7 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 | `hasLoadingSettings` | The item has Loading Settings. |
 | `worn` | How many are on (with VTS closed: how many are planned for the next start). |
 | `favorite` | The card has its star. |
-| `customizable` | You can edit it in the Customization Editor. |
+| `customizable` | You can edit it on the Customize page. |
 | `iconUrl` | Path of its icon. Add the key when you fetch it. |
 
 Items hidden by **Item Resolution** (2K Only, 4K Only) are left out, like on the tabs, unless they are worn.
@@ -438,7 +438,7 @@ To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GE
 ## Not in the API
 
 - **Deleting a preset.** A button press could lose a saved outfit, and **Undo** cannot bring it back. Delete presets in the window (right-click the chip, **Delete...**). The path answers 404 `not_found`.
-- Things that need the window and editing, not a button: the Customization Editor, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, **Save Worn Outfit...**, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
+- Things that need the window and editing, not a button: the Customize page, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, **Save Worn Outfit...**, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
 
 ## Versions
 
