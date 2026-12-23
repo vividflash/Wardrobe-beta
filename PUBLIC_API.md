@@ -127,7 +127,7 @@ Actions accept POST and GET. GET does the same thing; it exists so one-URL tools
 When the action finished:
 
 ```json
-{ "ok": true, "done": true, "actionId": 41, "mode": "live", "message": "Last swap: 912 ms (Maid_Dress)", "state": { "mode": "live", "items": [ ... ] } }
+{ "ok": true, "done": true, "actionId": 41, "mode": "live", "message": "Put on Maid Dress", "state": { "mode": "live", "items": [ ... ] } }
 ```
 
 | Field | Meaning |
@@ -227,7 +227,7 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 
 | Field | Meaning |
 |---|---|
-| `connection.state` | `live` (**Ready (Live)**), `offline` (**Ready (Offline)**), `connecting` (Read Only: connecting, authenticating or waiting for you to allow Wardrobe in VTS), `refused` (VTS refused Wardrobe), `no_files`, `loading`, `save_failed`. |
+| `connection.state` | `live` (**Ready (Live)**), `offline` (**Ready (Offline)**), `connecting` (**Connecting...** or **Click Allow in VTS**: connecting, authenticating or waiting for you to allow Wardrobe in VTS), `refused` (**Not Allowed**: VTS refused Wardrobe), `no_files`, `loading`, `save_failed`. |
 | `connection.pill` | The text of the status pill at the top of the window. |
 | `connection.vtsVersion` | VTS's version. |
 | `head` | The head loaded in VTS. `null` with VTS closed or when no model is loaded. |
@@ -438,7 +438,7 @@ To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GE
 ## Not in the API
 
 - **Deleting a preset.** A button press could lose a saved outfit, and **Undo** cannot bring it back. Delete presets in the window (right-click the chip, **Delete...**). The path answers 404 `not_found`.
-- Things that need the window and editing, not a button: the Customization Editor, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, writing missing hotkeys, **Save as Model Default...**, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
+- Things that need the window and editing, not a button: the Customization Editor, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, **Save Worn Outfit...**, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
 
 ## Versions
 

@@ -17,13 +17,14 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **GIFs and frame animations** animate in VTube Studio instead of showing as a still picture, and common items come with preset positions and layers.
 - **Retextures on one card:** items and whole models that differ only in their textures share one card. Pick the texture with a small button; all of them use the same saved placement and Loading Settings.
 - **Mix and Match:** make a copy of an outfit with only the parts you pick, for example a skirt or a second hair style, and wear it next to another outfit.
+- **VTuber Builder:** put clothes from the PRISM outfits Original and Xmas together and make one complete model with your PRISM head. It opens with a code for now, which goes to testers who send logs and feedback.
 - **Slim Copy:** makes a lighter copy of a head or outfit without the parts you never see. The original stays as it is.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
 - **Head switching** that keeps your outfit and, if you want, the model's position.
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and add missing expression hotkeys.
-- **Customization Editor** with a live preview: create new expressions, edit existing ones, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
+- **Customization Editor** with a live preview: create new expressions, edit existing ones, find any slider with the filter, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
 - **Hide Creator Marks:** hides the logo and credit text on items that have them. Wardrobe asks once before it changes anything.
-- **Card icons:** Render All Icons draws a picture for every card that has none; run it once after setup.
+- **Card icons:** Make All Icons draws a picture for every card that has none; run it once after setup.
 - **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, switch heads and expressions, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
 - **Edit Placement:** place any item (Live2D, picture, GIF or animation) anywhere on the canvas, relative to the head, with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
 - **Lock In Place and Unlock Items:** lock items where they are, or make them movable again. Unlock Items also works with VTube Studio closed.
@@ -36,7 +37,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 
 ## Updates
 
-Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
+Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update Now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
 
 ## Setup
 
@@ -46,7 +47,7 @@ Wardrobe checks for a new beta each time it starts. When there is one, a **New B
 4. Close VTube Studio if it is open, then click **Connect VTube Studio** in Wardrobe. Wardrobe finds VTube Studio through Steam by itself, adds its swap hotkeys to your models and then starts it. **Start VTube Studio this way from now on**: if VTube Studio was already open when Wardrobe added the hotkeys, the fast swaps only work after VTube Studio has been restarted once.
 5. In VTube Studio, make sure the plugin API is on (Settings, "Start API"; the default port is 8001). If you had to turn it on, click Connect VTube Studio again.
 6. The first time Wardrobe connects, VTube Studio asks whether to allow the plugin. Click Allow.
-7. Click **Render All Icons** once (in the outfit tab toolbar; after the first run it moves into the **...** menu) so every card gets a picture.
+7. Click **Make All Icons** once (in the outfit tab toolbar; after the first run it moves into the **...** menu) so every card gets a picture.
 
 ## Your data
 
