@@ -27,6 +27,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Hide Creator Marks:** hides the logo and credit text on items that have them. Wardrobe asks once before it changes anything.
 - **Card icons:** Make All Icons draws a picture for every card that has none; run it once after setup.
 - **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, switch heads and expressions, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
+- **PRISM outfits on other models:** clothes and accessories also fit models that are not PRISM, in the size of that model. Set it to **Head** on the **Models** page.
 - **Edit Placement:** place any item (Live2D, picture, GIF or animation) anywhere on the canvas, relative to the head, with snapping guides, zoom and rotation; layers and saved spots reach VTube Studio.
 - **Lock In Place and Unlock Items:** lock items where they are, or make them movable again. Unlock Items also works with VTube Studio closed.
 - **Rename File, Copy File Name and Show File in Explorer** for items: Rename changes the item's file and every place that uses it, with a backup.
