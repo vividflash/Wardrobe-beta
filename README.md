@@ -18,7 +18,7 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Retextures on one card:** items and whole models that differ only in their textures share one card. Pick the texture with a small button; all of them use the same saved placement and Loading Settings.
 - **Mix and Match:** make a copy of an outfit with only the parts you pick, for example a skirt or a second hair style, and wear it next to another outfit.
 - **Mix Builder:** take single parts out of a PRISM outfit, like only the skirt, and wear them as an item of their own.
-- **VTuber Builder:** put clothes from the PRISM outfits Original, Xmas, Miko, Sports, Techwear, Valentine, Elf, Idol, Punk, Witch, WuXia and Pajama together and make one complete model with your PRISM head.
+- **VTuber Builder:** put clothes from the PRISM outfits Original, Xmas, Miko, Sports, Techwear, Valentine, Elf, Idol, Punk, Witch, WuXia and Pajama together, add tails, wings and a halo, and make one complete model with your PRISM head.
 - **Slim Copy:** makes a lighter copy of a head or outfit without the parts you never see. The original stays as it is.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
 - **Head switching** that, if you want, keeps the model's position. A preset puts your outfit back on with one click.
