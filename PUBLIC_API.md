@@ -298,14 +298,14 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 |---|---|
 | `/v1/outfit/undo` | **Undo** (Ctrl+Z). |
 | `/v1/outfit/random` | **Random Outfit** (the dice). |
-| `/v1/outfit/remove-all` | **Remove All Outfit Items...** on the **Model (Head)** tab, without the question. |
+| `/v1/outfit/remove-all` | **Remove All Outfit Items...** on the **My Model** tab, without the question. |
 | `/v1/categories/{id}/remove-all` | A tab's **Remove All...**, without the question. `{id}` is the category id. |
 
 ### Lock
 
 | Request | Same as |
 |---|---|
-| `/v1/lock` | **Lock Items** on the **Model (Head)** tab: locks the worn items without reloading the head. Needs VTS. |
+| `/v1/lock` | **Lock Items** on the **My Model** tab: locks the worn items without reloading the head. Needs VTS. |
 | `/v1/lock-in` | **Lock In Place** on **New Assets** or **Extra Assets**. Reloads the head, so it disappears for a few seconds. Needs VTS. |
 | `/v1/unlock` | **Unlock Items** (in the **...** menu under **Lock In Place**). With VTS closed, the items start unlocked at the next VTS start. |
 
@@ -315,7 +315,7 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 
 | Request | Same as |
 |---|---|
-| `/v1/presets/{id}/apply` | Clicking the preset chip. Items that are no longer there are skipped, with the same message as in the window. |
+| `/v1/presets/{id}/apply` | Clicking the preset chip, with the expressions the preset sets. Items that are no longer there are skipped, with the same message as in the window. |
 | `POST /v1/presets` with body `{"name":"Stream Outfit"}`, or `/v1/presets/save?name=Stream%20Outfit` | **Save Current as Preset**. If a preset with that name exists, the answer is `not_allowed`, unless you add `"overwrite": true` to the body or `&overwrite=true` to the URL. |
 | `POST /v1/presets/{id}/rename` with body `{"name":"New Name"}`, or `/v1/presets/{id}/rename?name=New%20Name` | **Rename...** on the chip. A name another preset already has answers `not_allowed`. |
 
@@ -325,7 +325,7 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 
 | Request | Same as |
 |---|---|
-| `/v1/models/{id}/load` | Clicking a model on the **Models** page or under **Switch Model**. With VTS closed it picks the **Main Model**. |
+| `/v1/models/{id}/load` | Clicking a model on the **All Models** page or under **Switch Model**. With VTS closed it picks the **Main Model**. |
 | `/v1/vts/connect` | **Connect VTube Studio**: connects, and starts VTS through Steam only if it is closed. If Wardrobe has unsaved edits, it answers `not_allowed` (the API never answers the Save or Discard question). Already connected: success with "Wardrobe is connected to VTube Studio." |
 | `/v1/vts/allow-again` | **Allow Again**, after VTS refused Wardrobe. If VTS has not refused Wardrobe, it answers `not_allowed`. |
 
@@ -335,9 +335,9 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 
 | Request | Same as |
 |---|---|
-| `/v1/expressions/head/{file}/toggle` (also `/on`, `/off`) | The head's expression chip on the **Model (Head)** tab, or its tile on the **Hotkeys** page. With VTS closed it changes which expressions are on when the head loads (after a backup), and needs a **Main Model**. |
+| `/v1/expressions/head/{file}/toggle` (also `/on`, `/off`) | The head's expression chip on the **My Model** tab, or its tile on the **Hotkeys** page. With VTS closed it changes which expressions are on when the head loads (after a backup), and needs a **Main Model**. |
 | `/v1/expressions/items/{item}/{file}/toggle` | The tile of a loaded item's expression on the **Hotkeys** page. Needs VTS, the item must be loaded, and the expression needs a VTS hotkey. With VTS closed it answers `not_allowed`, like the disabled tile. |
-| `/v1/expressions/head/deactivate-all` | **Deactivate All** on the **Model (Head)** tab. |
+| `/v1/expressions/head/deactivate-all` | **Deactivate All** on the **My Model** tab. |
 | `/v1/expressions/head/{file}/favorite?value=toggle` | The star of a head expression. |
 | `/v1/expressions/{item}/{file}/favorite?value=toggle` (also `/v1/expressions/items/{item}/{file}/favorite`) | The star of an item expression. |
 
