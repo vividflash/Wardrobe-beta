@@ -34,12 +34,17 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **Preview** of the head with the whole outfit, also while VTube Studio is closed.
 - **Works offline:** with VTube Studio closed you can still prepare the outfit for the next start and edit Loading Settings, defaults and expressions.
 - **Backups:** every VTube Studio file is backed up before Wardrobe writes it, and the Backups page restores them.
-- **Updates itself:** tells you when a new beta is out and installs it with one click.
+- **Updates itself:** tells you when a new version is out and installs it with one click.
 - Six themes (Dark Rose, Light Rose, Midnight, Arctic Fox, Gothic, Christmas), tray mode and keyboard shortcuts.
 
 ## Updates
 
-Wardrobe checks for a new beta each time it starts. When there is one, a **New Beta Version** button appears at the top of the window: click it, then **Update Now**. Wardrobe downloads the update and restarts, and your settings stay. In Settings, Advanced you can **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
+Wardrobe checks for a new version each time it starts, and asks you once which ones you want:
+
+- **Stable:** delayed checkpoints. A **New Version** button appears at the top of the window: click it, then **Update Now**.
+- **Unstable:** the newest features right away. New versions install by themselves when Wardrobe starts.
+
+Both start with 0.2.1. Wardrobe restarts after an update, and your settings stay. In Settings, Advanced you can change your choice, **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
 
 ## Setup
 
