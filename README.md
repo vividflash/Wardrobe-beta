@@ -17,13 +17,13 @@ This repository only hosts the beta downloads. **Download the newest build from 
 - **GIFs and frame animations** animate in VTube Studio instead of showing as a still picture, and common items come with preset positions and layers.
 - **Retextures on one card:** items and whole models that differ only in their textures share one card. Pick the texture with a small button; all of them use the same saved placement and Loading Settings.
 - **Mix and Match:** make a copy of an outfit with only the parts you pick, for example a skirt or a second hair style, and wear it next to another outfit.
-- **Mix Builder:** take single parts out of a PRISM outfit, like only the skirt, and wear them as an item of their own.
-- **VTuber Builder:** put clothes from the PRISM outfits Original, Xmas, Miko, Sports, Techwear, Valentine, Elf, Idol, Punk, Witch, WuXia and Pajama together, add tails, wings, a halo, accessories like hats and glasses and things to hold, choose which part lies over which, and make one complete model with your PRISM head. Several skirts, tops or coats fit into one model, with hotkeys to switch.
+- **Asset Builder:** take single parts out of a PRISM outfit, like only the skirt, and wear them as an item of their own.
+- **VTuber Builder** (still unstable): put clothes from the PRISM outfits Original, Xmas, Miko, Sports, Techwear, Valentine, Elf, Idol, Punk, Witch, WuXia and Pajama together, add tails, wings, a halo, accessories like hats and glasses and things to hold, choose which part lies over which, and make one complete model with your PRISM head. Several skirts, tops or coats fit into one model, with hotkeys to switch.
 - **Slim Copy:** makes a lighter copy of a head or outfit without the parts you never see. The original stays as it is.
 - **Item Resolution:** show both, only 2K or only 4K copies of items and models.
 - **Head switching** that, if you want, keeps the model's position. A preset puts your outfit back on with one click.
 - **Hotkeys:** toggle and favorite the expressions of the head and worn items, and give them their own keys with **Set Keys**.
-- **Customize** with a live preview: create new expressions, edit existing ones, find any slider with the filter, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
+- **Customizer** with a live preview: create new expressions, edit existing ones, find any slider with the filter, and in **Model Defaults** set the colours and parameters an item or a whole category starts with.
 - **Hide Creator Marks:** hides the logo and credit text on items that have them. Wardrobe asks once before it changes anything.
 - **Card icons:** Make All Icons draws a picture for every card that has none; run it once after setup.
 - **API access** (optional, Settings, Advanced): lets other programs and buttons swap items, apply presets, undo, lock and unlock, switch heads and expressions, and show what is worn. Every URL and how to set it up: [PUBLIC_API.md](PUBLIC_API.md) (also in the zip).
@@ -44,7 +44,7 @@ Wardrobe checks for a new version each time it starts, and asks you once which o
 - **Stable:** delayed checkpoints. A **New Version** button appears at the top of the window: click it, then **Update Now**.
 - **Unstable:** the newest features right away. New versions install by themselves when Wardrobe starts.
 
-Both start with 0.2.1. Wardrobe restarts after an update, and your settings stay. In Settings, Advanced you can change your choice, **Check for Updates** right away, skip the check for the next 14 launches, or turn on **Never Check for Updates** so Wardrobe only contacts GitHub when you ask it to.
+Both start with 0.2.1. Wardrobe restarts after an update, and your settings stay. In Settings, Advanced you can change your choice or **Check for Updates** right away.
 
 ## Setup
 
@@ -64,7 +64,7 @@ To remove Wardrobe, delete its folder and `%APPDATA%\Wardrobe`.
 
 ## Reporting problems
 
-Please post in #bug-reports on the [Wardrobe Discord](https://discord.gg/nujf4yk33b) (or open an issue here), with what you did, what you expected, and what happened instead. Screenshots help. If you can, attach the newest file from `%APPDATA%\Wardrobe\logs`.
+Please post in #bug-reports on the [Wardrobe Discord](https://discord.gg/FpybVVMcSM) (or open an issue here), with what you did, what you expected, and what happened instead. Screenshots help. If you can, attach the newest file from `%APPDATA%\Wardrobe\logs`.
 
 ## Terms
 

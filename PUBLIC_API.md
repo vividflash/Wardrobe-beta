@@ -257,7 +257,7 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 | `hasLoadingSettings` | The item has Loading Settings. |
 | `worn` | How many are on (with VTS closed: how many are planned for the next start). |
 | `favorite` | The card has its star. |
-| `customizable` | You can edit it on the Customize page. |
+| `customizable` | You can edit it on the Customizer page. |
 | `iconUrl` | Path of its icon. Add the key when you fetch it. |
 
 Items hidden by **Item Resolution** (2K Only, 4K Only) are left out, like on the tabs, unless they are worn.
@@ -306,7 +306,7 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 | Request | Same as |
 |---|---|
 | `/v1/lock` | **Lock Items** on the **My Model** tab: locks the worn items without reloading the head. Needs VTS. |
-| `/v1/lock-in` | **Lock In Place** on **New Assets** or **Extra Assets**. Reloads the head, so it disappears for a few seconds. Needs VTS. |
+| `/v1/lock-in` | **Lock In Place** on **New Assets** or **Extra Assets**. Reloads the head for a few seconds when an item is neither locked nor has a saved spot. Needs VTS. |
 | `/v1/unlock` | **Unlock Items** (in the **...** menu under **Lock In Place**). With VTS closed, the items start unlocked at the next VTS start. |
 
 ### Presets
@@ -438,7 +438,7 @@ To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GE
 ## Not in the API
 
 - **Deleting a preset.** A button press could lose a saved outfit, and **Undo** cannot bring it back. Delete presets in the window (right-click the chip, **Delete...**). The path answers 404 `not_found`.
-- Things that need the window and editing, not a button: the Customize page, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, **Save Worn Outfit...**, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
+- Things that need the window and editing, not a button: the Customizer page, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
 
 ## Versions
 
