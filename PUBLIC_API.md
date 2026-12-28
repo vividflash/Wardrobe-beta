@@ -93,12 +93,6 @@ Invoke-RestMethod -Uri ($api.baseUrl + 'state') -Headers $h
 Invoke-RestMethod -Method Post -Uri ($api.baseUrl + 'outfit/random') -Headers $h
 ```
 
-**PowerShell**, saving the current outfit as a preset with a JSON body:
-
-```powershell
-Invoke-RestMethod -Method Post -Uri ($api.baseUrl + 'presets') -Headers $h -ContentType 'application/json' -Body '{"name":"Stream Outfit"}'
-```
-
 **curl**:
 
 ```
@@ -122,7 +116,7 @@ Reads use GET only. Any other method answers 400 `bad_request`.
 
 ### Actions
 
-Actions accept POST and GET. GET does the same thing; it exists so one-URL tools work. Actions need no body, except the optional JSON bodies of preset save and rename.
+Actions accept POST and GET. GET does the same thing; it exists so one-URL tools work. Actions need no body.
 
 When the action finished:
 
@@ -140,7 +134,7 @@ When the action finished:
 
 ### Waiting
 
-Outfit actions run one after the other in Wardrobe's outfit queue, in the order they arrive, mixed with your clicks in the window. The other actions (settings, favorites, saving and renaming presets, loading a model, connecting to VTS, expressions, showing or quitting the window) start at once.
+Outfit actions run one after the other in Wardrobe's outfit queue, in the order they arrive, mixed with your clicks in the window. The other actions (loading a model, connecting to VTS, expressions, showing the window) start at once.
 
 - By default the answer comes when the action finished, after at most 15 seconds. With VTS running, an action that puts on or takes off items reads VTS's scene again before it answers, so `state` and any read right after it show the items as they now are.
 - If the action is still running after 15 seconds (queued behind others, or VTS still starting), the answer is HTTP 202 and the action keeps running:
@@ -162,12 +156,12 @@ An error has an HTTP status and this body:
 
 | Code | HTTP | When |
 |---|---|---|
-| `bad_request` | 400 | Unknown action word, bad query value, bad JSON body, a read sent as POST |
+| `bad_request` | 400 | Unknown action word, bad query value, a read sent as POST |
 | `unauthorized` | 401 | Key missing or wrong |
 | `forbidden` | 403 | Wrong host name, or the request has an `Origin` header |
 | `not_found` | 404 | Unknown endpoint, item, category, preset, model, expression or setting |
 | `not_allowed` | 409 | Wardrobe would refuse it now, for example: the action needs VTS, the loaded model is not a head, no Main Model with VTS closed, nothing to undo, unsaved edits before **Connect VTube Studio**, or an item without Loading Settings. `message` is Wardrobe's own refusal text. |
-| `vts_refused` | 409 | VTS refused Wardrobe. Use **Allow Again** (`/v1/vts/allow-again`). |
+| `vts_refused` | 409 | VTS refused Wardrobe. Click **Allow Again** in the window. |
 | `failed` | 500 | The action ran and failed (swap, lock or write failed). `message` is Wardrobe's failure text. |
 
 The `message` texts are meant for people. Programs should check `code`.
@@ -176,7 +170,7 @@ Wardrobe asks no questions for API actions. Where the window asks first (for exa
 
 ## Names and ids
 
-Ids in a URL path must be URL-encoded: a space becomes `%20`, for example `/v1/presets/Stream%20Outfit/apply`. Query values (`?name=`) are URL-encoded too; there `+` also means a space.
+Ids in a URL path must be URL-encoded: a space becomes `%20`, for example `/v1/presets/Stream%20Outfit/apply`. Query values (`?category=`) are URL-encoded too; there `+` also means a space.
 
 | Thing | Id | Where to look it up |
 |---|---|---|
@@ -185,7 +179,6 @@ Ids in a URL path must be URL-encoded: a space becomes `%20`, for example `/v1/p
 | Preset | Its `id` (8 characters, stays the same when you rename the preset) or its name (not case sensitive). If an id and a name clash, the id wins. | `id` and `name` in `GET /v1/presets` |
 | Model | VTS's model id. With VTS closed it is the same id. | `id` in `GET /v1/models` |
 | Expression | The `.exp3.json` file name, including `.exp3.json`, plus its owner: `head`, or the item's file name. Not case sensitive. | `owner` and `file` in `GET /v1/expressions` |
-| Setting | The setting's key, for example `lockItemsAfterSwap`. | [Settings](#settings) below |
 
 The ids stay the same when Wardrobe restarts, so you can put them in buttons.
 
@@ -200,14 +193,13 @@ Paths are shown without the base `http://127.0.0.1:47110`. Add the key to each r
 | `GET /v1/ping` | Is Wardrobe there? No key needed. |
 | `GET /v1/state` | Everything a deck shows, in one object (below). |
 | `GET /v1/items` | Every item. Filters: `?category=<id>`, `?worn=true` or `?worn=false`. |
-| `GET /v1/items/{file}` | One item. |
 | `GET /v1/items/{file}/icon?size=144` | The item's card icon as a square PNG. |
 | `GET /v1/categories` | The outfit tabs in the order the left column shows them. |
 | `GET /v1/presets` | Your presets in the order of the preset chips. |
 | `GET /v1/models` | Your models, all types. |
 | `GET /v1/models/{id}/icon?size=144` | The model's icon as a square PNG. |
 | `GET /v1/expressions` | The head's expressions and those of the worn items. |
-| `GET /v1/settings` | The settings you can switch through the API. |
+| `GET /v1/settings` | The switches of **Settings > Outfit Swaps**, to read only. |
 
 #### GET /v1/state
 
@@ -280,13 +272,9 @@ Items hidden by **Item Resolution** (2K Only, 4K Only) are left out, like on the
 
 | Request | Same as |
 |---|---|
-| `/v1/items/{file}/click` | Clicking the card: a worn single item comes off, otherwise one goes on; a multi item gets one more. A Live2D item on **New Assets** is put on (the API never opens Edit Placement). |
 | `/v1/items/{file}/toggle` | On/off: worn (any count) means **Take Off**, not worn means **Put On**. The best choice for a deck's on/off button, for every item. |
 | `/v1/items/{file}/on` | **Put On**. On a worn multi item, adds one more. |
 | `/v1/items/{file}/off` | **Take Off** (every copy). |
-| `/v1/items/{file}/add` | **+** (one more copy). A single item that is on already answers `not_allowed`. |
-| `/v1/items/{file}/remove-one` | **-** (takes off the newest copy). An item that is not on answers `not_allowed`. |
-| `/v1/items/{file}/favorite?value=toggle` | The star. `value` is `true`, `false` or `toggle` (also `on`, `off`). Default `toggle`. |
 
 The first time you use an item from **New Assets** or **Extra Assets**, the API loads it but does not show the **Move Item** dialog. The item stays on its tab, and the dialog shows the next time you click it in the window. While that dialog is open in the window, the API answers `not_allowed` for that item.
 
@@ -316,10 +304,6 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 | Request | Same as |
 |---|---|
 | `/v1/presets/{id}/apply` | Clicking the preset chip, with the expressions the preset sets. Items that are no longer there are skipped, with the same message as in the window. |
-| `POST /v1/presets` with body `{"name":"Stream Outfit"}`, or `/v1/presets/save?name=Stream%20Outfit` | **Save Current as Preset**. If a preset with that name exists, the answer is `not_allowed`, unless you add `"overwrite": true` to the body or `&overwrite=true` to the URL. |
-| `POST /v1/presets/{id}/rename` with body `{"name":"New Name"}`, or `/v1/presets/{id}/rename?name=New%20Name` | **Rename...** on the chip. A name another preset already has answers `not_allowed`. |
-
-`GET /v1/presets` is the read; `POST /v1/presets` saves. The save URL `/v1/presets/save?name=...` works with GET and POST.
 
 ### Models and VTS
 
@@ -327,7 +311,6 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 |---|---|
 | `/v1/models/{id}/load` | Clicking a model on the **All Models** page or under **Switch Model**. With VTS closed it picks the **Main Model**. |
 | `/v1/vts/connect` | **Connect VTube Studio**: connects, and starts VTS through Steam only if it is closed. If Wardrobe has unsaved edits, it answers `not_allowed` (the API never answers the Save or Discard question). Already connected: success with "Wardrobe is connected to VTube Studio." |
-| `/v1/vts/allow-again` | **Allow Again**, after VTS refused Wardrobe. If VTS has not refused Wardrobe, it answers `not_allowed`. |
 
 ### Expressions
 
@@ -338,37 +321,14 @@ With VTS closed, these plan the outfit for the next VTS start, like the cards do
 | `/v1/expressions/head/{file}/toggle` (also `/on`, `/off`) | The head's expression chip on the **My Model** tab, or its tile on the **Hotkeys** page. With VTS closed it changes which expressions are on when the head loads (after a backup), and needs a **Main Model**. |
 | `/v1/expressions/items/{item}/{file}/toggle` | The tile of a loaded item's expression on the **Hotkeys** page. Needs VTS, the item must be loaded, and the expression needs a VTS hotkey. With VTS closed it answers `not_allowed`, like the disabled tile. |
 | `/v1/expressions/head/deactivate-all` | **Deactivate All** on the **My Model** tab. |
-| `/v1/expressions/head/{file}/favorite?value=toggle` | The star of a head expression. |
-| `/v1/expressions/{item}/{file}/favorite?value=toggle` (also `/v1/expressions/items/{item}/{file}/favorite`) | The star of an item expression. |
 
 Item expressions only take `toggle`. VTS does not report whether an item expression is on, so `/on` and `/off` answer `not_allowed`.
-
-For `favorite`, `value` is `true`, `false` or `toggle` (also `on`, `off`). Default `toggle`. The answer's message says "... is a favorite." or "... is not a favorite."
-
-### Settings
-
-The switches of **Settings > Outfit Swaps**:
-
-| Request | Effect |
-|---|---|
-| `/v1/settings/{key}/on`, `/v1/settings/{key}/off`, `/v1/settings/{key}/toggle` | Sets the one setting and saves it, like **Save Settings** would. The **Settings** page shows the new value and keeps your other unsaved changes. |
-
-| Key | Setting |
-|---|---|
-| `lockItemsAfterSwap` | **Lock Items After Each Swap** |
-| `fastLockedSwaps` | **Fast Locked Swaps** (needs **Lock Items After Each Swap** on; otherwise changing it answers `not_allowed`) |
-| `restoreModelPositionAfterSwap` | **Restore Model Position After Swap** |
-| `reapplyLastLoadoutOnModelLoad` | **Re-Apply Last Outfit on Head Load** |
-| `preloadOnVtsExit` | **Preload Last Outfit When VTS Closes** |
-
-An unknown key answers 404 `not_found`. The answer's message says, for example, "Lock Items After Each Swap is on."
 
 ### App
 
 | Request | Effect |
 |---|---|
 | `/v1/app/show` | Shows the Wardrobe window and brings it to the front (like **Show** in the tray menu). |
-| `/v1/app/quit` | Quits Wardrobe, without asking about unsaved changes. |
 
 ## Live updates
 
@@ -418,7 +378,6 @@ http://127.0.0.1:47110/v1/items/Maid_Dress/toggle?key=<key>
 http://127.0.0.1:47110/v1/outfit/undo?key=<key>
 http://127.0.0.1:47110/v1/outfit/random?key=<key>
 http://127.0.0.1:47110/v1/lock?key=<key>
-http://127.0.0.1:47110/v1/settings/lockItemsAfterSwap/toggle?key=<key>
 ```
 
 To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GET /v1/categories` (for example with the PowerShell lines in [Quick start](#quick-start)). Remember to URL-encode spaces as `%20`. If you click **New Key...**, update the key in every button.
@@ -428,9 +387,8 @@ To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GE
 ## Technical details
 
 - HTTP/1.1. Every answer closes the connection (`Connection: close`).
-- Request headers at most 16 KB, body at most 64 KB. Send a body as JSON with a `Content-Length` header; a chunked body answers 400.
-- A body must be a JSON object.
-- Query values `wait`, `worn` and `overwrite` take `true` or `false`. Anything else answers 400.
+- Request headers at most 16 KB. No request needs a body.
+- Query values `wait` and `worn` take `true` or `false`. Anything else answers 400.
 - An unknown action word on a known path (for example `/v1/items/Maid_Dress/wear`) answers 400 `bad_request`. A path Wardrobe does not know at all answers 404 `not_found`.
 - No CORS headers are sent.
 - Each action request is written to Wardrobe's log as one line (method, path and result), never with the key. Reads and events are not logged.
@@ -438,7 +396,7 @@ To find the ids for your buttons, open `GET /v1/items`, `GET /v1/presets` or `GE
 ## Not in the API
 
 - **Deleting a preset.** A button press could lose a saved outfit, and **Undo** cannot bring it back. Delete presets in the window (right-click the chip, **Delete...**). The path answers 404 `not_found`.
-- Things that need the window and editing, not a button: the Customizer page, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, changing a model's type, **Forget VTS Token...**, and the other Settings rows.
+- Things that need the window and editing, not a button: the Customizer page, Edit Placement, the Loading Settings window, **Rename File...**, icon rendering, restoring backups, adding missing hotkeys, changing a model's type, stars, saving and renaming presets, quitting Wardrobe, **Forget VTS Token...**, and changing settings.
 
 ## Versions
 
